@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo Tablas # 2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; font-size: 13px; padding: 20px; background: #fff; color: #000; }
+    nav { margin-bottom: 16px; }
+    nav a { margin-right: 12px; color: #1a0dab; text-decoration: none; font-size: 13px; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    // --- NAV ---
+    const nav = document.createElement('nav');
+    [['../index.html','Menú Principal'],['ejercicio1.html','Página 1'],['pagina3.html','Página 3']].forEach(([href, label]) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = label;
+      nav.appendChild(a);
+    });
+    app.appendChild(nav);
+
+    // --- TITLE ---
+    const h3 = document.createElement('h3');
+    h3.textContent = 'Productos y Especificaciones';
+    h3.style.cssText = 'text-align:center;margin-bottom:8px;font-size:13px;';
+    app.appendChild(h3);
+
+    // --- TABLE ---
+    const table = document.createElement('table');
+    table.setAttribute('border', '1');
+    table.setAttribute('cellpadding', '10');
+    table.setAttribute('cellspacing', '0');
+    table.setAttribute('width', '100%');
+    table.style.cssText = 'border-collapse:collapse;font-size:12px;';
+
+    // THEAD
+    const thead = document.createElement('thead');
+    const hRow = document.createElement('tr');
+    ['Producto','Imagen','Descripción','Características','Especificaciones'].forEach(h => {
+      const th = document.createElement('th');
+      th.textContent = h;
+      th.style.cssText = 'background:#f2f2f2;text-align:center;font-size:12px;';
+      hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    // DATA
+    const productos = [
+      {
+        nombre: 'Smartphone X',
+        imgSrc: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120&q=80',
+        imgAlt: 'Smartphone X',
+        descripcion: 'El Smartphone X es un dispositivo de alta gama que ofrece lo último en tecnología móvil.',
+        descBullets: ['Procesador de última generación','Pantalla OLED de 6.5 pulgadas','Batería de larga duración'],
+        caracteristicas: ['1. Cámara de 108 MP','2. Reconocimiento facial','3. Resistencia al agua y al polvo'],
+        especificaciones: ['RAM','8 GB','Almacenamiento','256 GB','SO','Android 11'],
+      },
+      {
+        nombre: 'Laptop Pro',
+        imgSrc: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=120&q=80',
+        imgAlt: 'Laptop Pro',
+        descripcion: 'La Laptop Pro es perfecta para profesionales que necesitan un equipo potente y portátil.',
+        descBullets: ['Procesador Intel Core i7','16 GB de RAM','SSD de 512 GB'],
+        caracteristicas: ['1. Pantalla 4K UHD','2. Teclado retroiluminado','3. Batería de 10 horas'],
+        especificaciones: ['SSD','512 GB','Peso','1.5 kg','Duración de la batería','10 horas'],
+      },
+      {
+        nombre: 'Tablet Z',
+        imgSrc: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=120&q=80',
+        imgAlt: 'Tablet Z',
+        descripcion: 'La Tablet Z es ideal para entretenimiento y productividad en movimiento.',
+        descBullets: ['Pantalla de 10 pulgadas','4 GB de RAM','Almacenamiento de 64 GB'],
+        caracteristicas: ['1. Compatible con stylus','2. Batería de 12 horas','3. Conectividad LTE'],
+        especificaciones: ['RAM','4 GB','Peso','500 g','Conectividad','LTE, Wi-Fi'],
+      }
+    ];
+
+    const tbody = document.createElement('tbody');
+
+    productos.forEach(p => {
+      const row = document.createElement('tr');
+
+      // Producto
+      const tdNombre = document.createElement('td');
+      tdNombre.textContent = p.nombre;
+      tdNombre.style.cssText = 'font-weight:bold;text-align:center;vertical-align:middle;white-space:nowrap;';
+      row.appendChild(tdNombre);
+
+      // Imagen
+      const tdImg = document.createElement('td');
+      tdImg.style.cssText = 'text-align:center;vertical-align:middle;width:100px;';
+      const img = document.createElement('img');
+      img.src = p.imgSrc;
+      img.alt = p.imgAlt;
+      img.style.cssText = 'width:90px;height:70px;object-fit:cover;display:block;margin:0 auto;';
+      tdImg.appendChild(img);
+      row.appendChild(tdImg);
+
+      // Descripción
+      const tdDesc = document.createElement('td');
+      tdDesc.style.verticalAlign = 'top';
+      const pDesc = document.createElement('p');
+      pDesc.textContent = p.descripcion;
+      pDesc.style.marginBottom = '6px';
+      tdDesc.appendChild(pDesc);
+      const ul = document.createElement('ul');
+      ul.style.paddingLeft = '18px';
+      p.descBullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+      tdDesc.appendChild(ul);
+      row.appendChild(tdDesc);
+
+      // Características
+      const tdCaract = document.createElement('td');
+      tdCaract.style.verticalAlign = 'top';
+      p.caracteristicas.forEach(c => {
+        const div = document.createElement('div');
+        div.textContent = c;
+        tdCaract.appendChild(div);
+      });
+      row.appendChild(tdCaract);
+
+      // Especificaciones
+      const tdEspec = document.createElement('td');
+      tdEspec.style.verticalAlign = 'top';
+      for (let i = 0; i < p.especificaciones.length; i += 2) {
+        const div = document.createElement('div');
+        const label = document.createElement('strong');
+        label.textContent = p.especificaciones[i];
+        div.appendChild(label);
+        div.appendChild(document.createTextNode(': ' + p.especificaciones[i+1]));
+        tdEspec.appendChild(div);
+      }
+      row.appendChild(tdEspec);
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    app.appendChild(table);
+  </script>
+</body>
+</html>

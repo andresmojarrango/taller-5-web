@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo tablas # 1</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; font-size: 13px; padding: 20px; background: #fff; color: #000; }
+    #app {}
+    nav { margin-bottom: 16px; }
+    nav a { margin-right: 12px; color: #1a0dab; text-decoration: none; font-size: 13px; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    // --- NAV ---
+    const nav = document.createElement('nav');
+    ['../index.html','pagina2.html','pagina3.html'].forEach((href, i) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = ['Menú Principal','Página 2','Página 3'][i];
+      nav.appendChild(a);
+    });
+    app.appendChild(nav);
+
+    // --- TABLE ---
+    const caption = document.createElement('h3');
+    caption.textContent = 'Horario del Evento (3 Dias)';
+    caption.style.cssText = 'text-align:center;margin-bottom:6px;font-size:13px;';
+    app.appendChild(caption);
+
+    const table = document.createElement('table');
+    table.setAttribute('border', '1');
+    table.setAttribute('cellpadding', '10');
+    table.setAttribute('cellspacing', '0');
+    table.setAttribute('width', '100%');
+    table.style.borderCollapse = 'collapse';
+    table.style.fontSize = '12px';
+
+    // Headers
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    const headers = ['Día','8:00 - 9:00','9:00 - 10:00','10:00 - 11:00','11:00 - 12:00','12:00 - 13:00','13:00 - 14:00','14:00 - 15:00'];
+    headers.forEach(h => {
+      const th = document.createElement('th');
+      th.textContent = h;
+      th.style.cssText = 'background:#f2f2f2;font-size:11px;text-align:center;';
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    // Helper
+    function td(text, rowspan, colspan, extra) {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      cell.style.verticalAlign = 'top';
+      if (rowspan > 1) cell.rowSpan = rowspan;
+      if (colspan > 1) cell.colSpan = colspan;
+      if (extra) Object.assign(cell.style, extra);
+      return cell;
+    }
+
+    // ---- LUNES ----
+    // Row 1: Día(r2), 8:00 Sesión de Apertura, 9:00(empty/shared), 10:00 Descanso(c2), 12:00 Charla Técnica A(c2), 14:00 Taller Práctico(r2)
+    const l1 = document.createElement('tr');
+    const lunesDia = td('Lunes', 2, 1, {textAlign:'center', fontWeight:'bold', verticalAlign:'middle'});
+    l1.appendChild(lunesDia);
+    l1.appendChild(td('Sesión de Apertura'));
+    // 9:00 empty for lunes row 1 (merged with row 2 via rowspan handled manually)
+    const l1_900 = td('', 2, 1);
+    l1.appendChild(l1_900);
+    l1.appendChild(td('Descanso', 1, 2));
+    l1.appendChild(td('Charla Técnica A', 1, 2));
+    // 13:00 Almuerzo rowspan 2
+    const almuerzol = td('Almuerzo', 2, 1, {verticalAlign:'middle', textAlign:'center'});
+    l1.appendChild(almuerzol);
+    l1.appendChild(td('Taller Práctico', 2, 1, {verticalAlign:'middle'}));
+    tbody.appendChild(l1);
+
+    // Row 2 Lunes: Panel de Discusión, 10:00 Networking(c2), 12:00 Charla Técnica B(c2)
+    const l2 = document.createElement('tr');
+    l2.appendChild(td('Panel de Discusión'));
+    // 9:00 skipped (rowspan)
+    l2.appendChild(td('Networking', 1, 2));
+    l2.appendChild(td('Charla Técnica B', 1, 2));
+    // 13:00 skipped (rowspan), 14:00 skipped (rowspan)
+    tbody.appendChild(l2);
+
+    // ---- MARTES ----
+    // Row 1: Día(r3), Registro, Keynote, Networking(r2,c1)?, Descanso(c1), Charla Técnica C(c2), Exhibición(r2), Mesa Redonda
+    const m1 = document.createElement('tr');
+    const martesDia = td('Martes', 3, 1, {textAlign:'center', fontWeight:'bold', verticalAlign:'middle'});
+    m1.appendChild(martesDia);
+    m1.appendChild(td('Registro'));
+    m1.appendChild(td('Keynote'));
+    // 10:00 Networking rowspan 2
+    const netm = td('Networking', 2, 1, {verticalAlign:'middle'});
+    m1.appendChild(netm);
+    m1.appendChild(td('Descanso'));
+    m1.appendChild(td('Charla Técnica C', 1, 2));
+    const exhib = td('Exhibición', 2, 1, {verticalAlign:'middle'});
+    m1.appendChild(exhib);
+    m1.appendChild(td('Mesa Redonda'));
+    tbody.appendChild(m1);
+
+    // Row 2 Martes: Taller Avanzado, (9:00 empty), (10:00 skip), Charla Técnica D(c2), (Exhib skip)
+    const m2 = document.createElement('tr');
+    m2.appendChild(td('Taller Avanzado'));
+    const m2_900 = td('', 1, 1);
+    m2.appendChild(m2_900);
+    // 10:00 skipped
+    m2.appendChild(td('Charla Técnica D', 1, 2));
+    // 13:00 skip, 14:00
+    m2.appendChild(td(''));
+    tbody.appendChild(m2);
+
+    // Row 3 Martes: Charla Técnica II
+    const m3 = document.createElement('tr');
+    m3.appendChild(td('Charla Técnica II'));
+    m3.appendChild(td(''));
+    m3.appendChild(td(''));
+    m3.appendChild(td(''));
+    m3.appendChild(td(''));
+    m3.appendChild(td(''));
+    tbody.appendChild(m3);
+
+    // ---- MIÉRCOLES ----
+    // Row 1: Día(r3), Desayuno de Negocios(r3), (9:00 empty r3), Descanso, Charla Técnica F(c2), Almuerzo(r3), Conferencia de Cierre
+    const w1 = document.createElement('tr');
+    const miercolesDia = td('Miércoles', 3, 1, {textAlign:'center', fontWeight:'bold', verticalAlign:'middle'});
+    w1.appendChild(miercolesDia);
+    const desayuno = td('Desayuno de Negocios', 3, 1, {verticalAlign:'middle'});
+    w1.appendChild(desayuno);
+    const w_900 = td('', 3, 1);
+    w1.appendChild(w_900);
+    w1.appendChild(td('Descanso'));
+    w1.appendChild(td('Charla Técnica F', 1, 2));
+    const almuerzow = td('Almuerzo', 3, 1, {verticalAlign:'middle', textAlign:'center'});
+    w1.appendChild(almuerzow);
+    w1.appendChild(td('Conferencia de Cierre'));
+    tbody.appendChild(w1);
+
+    // Row 2: Panel de Discusión (10:00), Taller Final(strikethrough, c2), Networking
+    const w2 = document.createElement('tr');
+    w2.appendChild(td('Panel de Discusión'));
+    const tallerFinalCell = document.createElement('td');
+    tallerFinalCell.colSpan = 2;
+    const s = document.createElement('s');
+    s.textContent = 'Taller Final';
+    tallerFinalCell.appendChild(s);
+    tallerFinalCell.style.verticalAlign = 'top';
+    w2.appendChild(tallerFinalCell);
+    w2.appendChild(td('Networking'));
+    tbody.appendChild(w2);
+
+    // Row 3: Entrega de Premios (10:00)
+    const w3 = document.createElement('tr');
+    w3.appendChild(td('Entrega de Premios'));
+    w3.appendChild(td(''));
+    w3.appendChild(td(''));
+    tbody.appendChild(w3);
+
+    table.appendChild(tbody);
+    app.appendChild(table);
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú Principal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    #app {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 40px 60px;
+      text-align: center;
+      min-width: 360px;
+    }
+    h1 { font-size: 22px; margin-bottom: 8px; color: #222; }
+    .subtitle { font-size: 13px; color: #666; margin-bottom: 30px; }
+    .menu-list { list-style: none; }
+    .menu-list li { margin-bottom: 14px; }
+    .menu-list a {
+      display: block;
+      padding: 12px 20px;
+      background: #1a0dab;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .menu-list a:hover { background: #0d006e; }
+    .footer { margin-top: 24px; font-size: 11px; color: #999; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    // Title
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Menú Principal';
+    app.appendChild(h1);
+
+    const sub = document.createElement('p');
+    sub.className = 'subtitle';
+    sub.textContent = 'Taller Práctico #5 — Programación y Tecnologías Web I';
+    app.appendChild(sub);
+
+    // Menu
+    const pages = [
+      { href: 'html/ejercicio1.html', label: 'Página 1 — Horario del Evento (Tablas #1)' },
+      { href: 'html/pagina2.html', label: 'Página 2 — Productos y Especificaciones (Tablas #2)' },
+      { href: 'html/pagina3.html', label: 'Página 3 — Layout con Menú (Tablas #3)' },
+    ];
+
+    const ul = document.createElement('ul');
+    ul.className = 'menu-list';
+
+    pages.forEach(p => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = p.href;
+      a.textContent = p.label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+
+    app.appendChild(ul);
+
+    const footer = document.createElement('p');
+    footer.className = 'footer';
+    footer.textContent = 'CECAR — Ingeniería de Sistemas';
+    app.appendChild(footer);
+  </script>
+</body>
+</html>
